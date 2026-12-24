@@ -2,7 +2,9 @@
 
 [![Release](https://img.shields.io/github/v/release/kckirch/muse-ios-version-spoofer?label=release)](https://github.com/kckirch/muse-ios-version-spoofer/releases/latest) [![Build](https://github.com/kckirch/muse-ios-version-spoofer/actions/workflows/build.yml/badge.svg)](https://github.com/kckirch/muse-ios-version-spoofer/actions/workflows/build.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-App-specific iOS version spoof for **Muse**. Reports **27.3.1** to Muse's version checks to resolve its OS version restriction. The patcher modifies the relevant Meta SDK numeric version reporting and the startup check, and bundles a `UIDevice.systemVersion` hook. The alternative standalone dylib uses runtime hooks. Account verification is unchanged.
+Muse checks the reported iOS version at launch and sign-in and refuses to proceed on some versions. This tweak makes those checks see **27.3.1** instead.
+
+The IPA patcher changes Muse’s startup version check and Meta SDK version reporting, and bundles a `UIDevice.systemVersion` hook. The standalone dylib is an alternative for per-app injection.
 
 ## Compatibility
 
@@ -27,13 +29,18 @@ App-specific iOS version spoof for **Muse**. Reports **27.3.1** to Muse's versio
 
 ### Patched IPA
 
-Extract the patcher and place your own already-decrypted, matching Muse IPA in the folder. Run:
+1. Download and extract `Muse-21.0.0-patcher.zip`.
+2. Put your already-decrypted Muse 21.0.0 IPA in the extracted folder and name it `Muse.ipa`.
+3. Open Terminal or PowerShell in that folder. With Python 3 installed, run:
 
-```sh
-python3 patch_muse.py Muse.ipa Muse-21.0.0-patched.ipa
-```
+   ```sh
+   python3 patch_muse.py Muse.ipa Muse-21.0.0-patched.ipa
+   ```
 
-Use `py -3` on Windows if necessary. Import the unsigned output with your preferred compatible installer. The tweak is included. The patcher refuses a different build or unexpected executable bytes and leaves your input unchanged.
+   On Windows, use `py -3` in place of `python3` if needed.
+4. Install or import `Muse-21.0.0-patched.ipa` using your usual sideloading method. The tweak is already bundled.
+
+The patcher refuses a different build or unexpected executable bytes and leaves your original IPA unchanged.
 
 ### Standalone tweak
 
@@ -47,6 +54,6 @@ Inject `MuseOSVersion.dylib` into Muse only with your existing per-app tweak loa
 
 [Implementation and tests](docs/implementation.md) · [Contributing](CONTRIBUTING.md) · [Report compatibility](https://github.com/kckirch/muse-ios-version-spoofer/issues/new/choose)
 
-**Notes:** LiveContainer does not support [remote push notifications](https://github.com/LiveContainer/LiveContainer#limitations). The project distributes original tooling only; bring your own IPA. No new OS APIs or entitlements are added.
+**Notes:** LiveContainer does not support [remote push notifications](https://github.com/LiveContainer/LiveContainer#limitations). The project distributes original tooling only; bring your own IPA.
 
 [MIT](LICENSE) · Unofficial; not affiliated with Meta, Apple or LiveContainer.
