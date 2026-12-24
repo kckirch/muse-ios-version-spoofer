@@ -18,7 +18,8 @@ jobs:
       - name: Build iOS dylib
         run: ./build.sh
       - name: Record checksums
-        run: shasum -a 256 dist/MuseOSVersion.dylib > dist/SHA256SUMS
+        working-directory: dist
+        run: shasum -a 256 MuseOSVersion.dylib > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: Muse-21.0.0-standalone-dylib
