@@ -1,0 +1,27 @@
+name: Build standalone dylib
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test patcher
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Test standalone caller scope
+        run: tests/test_standalone.sh
+      - name: Build iOS dylib
+        run: ./build.sh
+      - name: Record checksums
+        run: shasum -a 256 dist/MuseOSVersion.dylib > dist/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Muse-21.0.0-standalone-dylib
+          path: |
+            dist/MuseOSVersion.dylib
+            dist/SHA256SUMS

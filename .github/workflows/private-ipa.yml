@@ -1,0 +1,45 @@
+name: Patch a private Muse IPA
+on:
+  workflow_dispatch:
+    inputs:
+      input_tag:
+        description: 'Tag of your private release containing your own IPA'
+        required: true
+        type: string
+      input_asset:
+        description: 'Exact asset filename (for example Muse.ipa)'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  patch:
+    # Never put a proprietary app in a public Actions artifact.
+    if: github.event.repository.private == true
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      INPUT_TAG: ${{ inputs.input_tag }}
+      INPUT_ASSET: ${{ inputs.input_asset }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check privacy and obtain user-supplied asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO" --jq .private)" = true
+          [[ "$INPUT_TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]
+          [[ "$INPUT_ASSET" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*\.ipa$ ]]
+          mkdir -p input out
+          gh release download "$INPUT_TAG" --pattern "$INPUT_ASSET" --dir input
+          test -f "input/$INPUT_ASSET"
+      - name: Patch exact supported build
+        run: python3 patch_muse.py "input/$INPUT_ASSET" out/Muse-21.0.0-ios18.ipa --hook fixtures/MuseOSVersion-UIKit-only.dylib
+      - name: Verify repository is still private
+        run: test "$(gh api "repos/$GH_REPO" --jq .private)" = true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Muse-21.0.0-private-ipa
+          path: out/Muse-21.0.0-ios18.ipa
+          retention-days: 1
