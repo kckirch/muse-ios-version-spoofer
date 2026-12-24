@@ -2,9 +2,13 @@
 
 [![Release](https://img.shields.io/github/v/release/kckirch/muse-ios-version-spoofer?label=release)](https://github.com/kckirch/muse-ios-version-spoofer/releases/latest) [![Build](https://github.com/kckirch/muse-ios-version-spoofer/actions/workflows/build.yml/badge.svg)](https://github.com/kckirch/muse-ios-version-spoofer/actions/workflows/build.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-An unofficial, open-source iOS version-reporting patch for Muse. For users of sideloaded apps or per-app tweaks who encounter the app’s iOS update prompts and cannot or prefer not to update their device.
+**Run Muse without changing your actual iOS version.**
 
-The goal is to make the supported Muse build usable without changing the actual OS. Choose a patched IPA for sideloading or a standalone dylib for an existing per-app injection setup. The patcher is not tied to any installer; our first physical-device test was on iOS 18 with [LiveContainer](https://github.com/LiveContainer/LiveContainer), where startup and login succeeded.
+- **What:** Makes Muse's version checks report iOS **27.3.1** instead of your real iOS version.
+- **Why:** Muse was refusing to launch or log in on an older iOS version, even though the app could run.
+- **How:** The IPA patcher changes two Muse-specific version checks and adds a small version-reporting tweak. The standalone dylib provides a separate per-app injection option.
+
+Nothing is installed into the operating system, and SMS verification is unchanged. This is a version-reporting fix, not an iOS upgrade. The patched IPA has been tested on a physical iPhone running iOS 18 with LiveContainer; other loaders and the standalone dylib are not yet device-tested.
 
 **[Download the latest release](https://github.com/kckirch/muse-ios-version-spoofer/releases/latest)** · [Report an issue](https://github.com/kckirch/muse-ios-version-spoofer/issues/new/choose) · [Technical details](docs/implementation.md)
 
