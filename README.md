@@ -1,12 +1,12 @@
-# Muse iOS Compatibility
+# Muse iOS 18 Compatibility
 
-[![Release](https://img.shields.io/github/v/release/kckirch/muse-ios-compat?label=release)](https://github.com/kckirch/muse-ios-compat/releases/latest) [![Build](https://github.com/kckirch/muse-ios-compat/actions/workflows/build.yml/badge.svg)](https://github.com/kckirch/muse-ios-compat/actions/workflows/build.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/kckirch/muse-ios18-compatibility?label=release)](https://github.com/kckirch/muse-ios18-compatibility/releases/latest) [![Build](https://github.com/kckirch/muse-ios18-compatibility/actions/workflows/build.yml/badge.svg)](https://github.com/kckirch/muse-ios18-compatibility/actions/workflows/build.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 An unofficial compatibility patch for **Muse 21.0.0 (1142803028)** on iOS 18, for people who cannot update their test device and use [LiveContainer](https://github.com/LiveContainer/LiveContainer).
 
 It addresses the app's startup and sign-in iOS version prompts. The patched IPA was tested on a physical iPhone, where login succeeded. A separate injectable dylib is also available, but has not yet been verified on a physical device.
 
-**[Download the latest release](https://github.com/kckirch/muse-ios-compat/releases/latest)** · [Report an issue](https://github.com/kckirch/muse-ios-compat/issues/new/choose) · [Technical details](docs/implementation.md)
+**[Download the latest release](https://github.com/kckirch/muse-ios18-compatibility/releases/latest)** · [Report an issue](https://github.com/kckirch/muse-ios18-compatibility/issues/new/choose) · [Technical details](docs/implementation.md)
 
 ## Compatibility
 
@@ -23,10 +23,10 @@ It addresses the app's startup and sign-in iOS version prompts. The patched IPA 
 
 | File | Use |
 | --- | --- |
-| [Muse-21.0.0-patcher.zip](https://github.com/kckirch/muse-ios-compat/releases/latest/download/Muse-21.0.0-patcher.zip) | **Recommended.** Creates the device-tested patched IPA from your own decrypted Muse copy. |
-| [MuseOSVersion.dylib](https://github.com/kckirch/muse-ios-compat/releases/latest/download/MuseOSVersion.dylib) | Experimental standalone tweak for per-app injection. |
-| [MuseOSVersion-UIKit-only.dylib](https://github.com/kckirch/muse-ios-compat/releases/latest/download/MuseOSVersion-UIKit-only.dylib) | Original helper used by the patcher. Included for reproducibility; not a complete fix by itself. |
-| [SHA256SUMS](https://github.com/kckirch/muse-ios-compat/releases/latest/download/SHA256SUMS) | Verify the published release files. |
+| [Muse-21.0.0-patcher.zip](https://github.com/kckirch/muse-ios18-compatibility/releases/latest/download/Muse-21.0.0-patcher.zip) | **Recommended.** Creates the device-tested patched IPA from your own decrypted Muse copy. |
+| [MuseOSVersion.dylib](https://github.com/kckirch/muse-ios18-compatibility/releases/latest/download/MuseOSVersion.dylib) | Experimental standalone tweak for per-app injection. |
+| [MuseOSVersion-UIKit-only.dylib](https://github.com/kckirch/muse-ios18-compatibility/releases/latest/download/MuseOSVersion-UIKit-only.dylib) | Original helper used by the patcher. Included for reproducibility; not a complete fix by itself. |
+| [SHA256SUMS](https://github.com/kckirch/muse-ios18-compatibility/releases/latest/download/SHA256SUMS) | Verify the published release files. |
 
 This repository distributes the original patching tools and tweaks, not Meta's proprietary IPA. Bring your own already-decrypted copy of the supported app build.
 
@@ -53,7 +53,7 @@ Download `MuseOSVersion.dylib` and use the loader's [per-app tweak installation 
 
 ## Build it yourself
 
-**On GitHub:** use [Actions → Build standalone dylib](https://github.com/kckirch/muse-ios-compat/actions/workflows/build.yml) → **Run workflow**. Once the job finishes, download the artifact from the run. A Muse IPA is not needed to build the standalone tweak. To produce your own patched IPA using Actions instead, follow the [private-repository guide](docs/github-actions.md).
+**On GitHub:** use [Actions → Build standalone dylib](https://github.com/kckirch/muse-ios18-compatibility/actions/workflows/build.yml) → **Run workflow**. Once the job finishes, download the artifact from the run. A Muse IPA is not needed to build the standalone tweak. To produce your own patched IPA using Actions instead, follow the [private-repository guide](docs/github-actions.md).
 
 **On a Mac:** install Xcode with the iPhoneOS SDK, clone this repository and run:
 

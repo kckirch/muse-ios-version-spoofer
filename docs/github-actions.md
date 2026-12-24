@@ -1,6 +1,6 @@
 # GitHub Actions: build a private patched IPA
 
-The public [Build standalone dylib](https://github.com/kckirch/muse-ios-compat/actions/workflows/build.yml) workflow needs no Muse files. The separate **Patch a private Muse IPA** workflow lets you use your own input without setting up Python locally.
+The public [Build standalone dylib](https://github.com/kckirch/muse-ios18-compatibility/actions/workflows/build.yml) workflow needs no Muse files. The separate **Patch a private Muse IPA** workflow lets you use your own input without setting up Python locally.
 
 1. On the project homepage, select **Use this template → Create a new repository**. Choose **Private**. Do not use a public fork for the IPA. Keep this repository private, including Releases and Actions artifacts.
 2. Create a release in your private repository. Attach your own already-decrypted Muse 21.0.0 (1142803028) IPA as an asset. Use a simple filename such as `Muse.ipa` and a tag such as `input-21.0.0`.
