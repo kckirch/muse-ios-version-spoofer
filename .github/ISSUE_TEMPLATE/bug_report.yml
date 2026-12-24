@@ -1,0 +1,44 @@
+name: Bug or compatibility report
+description: Report a failure or a device test result
+title: "[Compatibility]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not attach an IPA or include account information, phone numbers, verification codes, or tokens."
+  - type: input
+    id: muse
+    attributes:
+      label: Muse version and build
+      placeholder: "21.0.0 (1142803028)"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and iOS version
+      placeholder: "iPhone model, iOS 18.x"
+    validations:
+      required: true
+  - type: input
+    id: loader
+    attributes:
+      label: Installation method and loader version
+      placeholder: "LiveContainer version, JIT-less or JIT"
+    validations:
+      required: true
+  - type: dropdown
+    id: method
+    attributes:
+      label: Patch method
+      options:
+        - IPA patcher
+        - Standalone dylib
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Steps, expected result, and actual result
+      description: Include any relevant error message or a redacted screenshot. For a successful compatibility report, tell us what you tested.
+    validations:
+      required: true

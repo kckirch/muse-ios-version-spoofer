@@ -1,48 +1,86 @@
 # Muse iOS Compatibility
 
-Unofficial, version-specific compatibility experiment for **Muse 21.0.0 (build 1142803028)** on an iOS 18 test device with LiveContainer. Bundle ID: `com.facebook.hatch`.
+[![Release](https://img.shields.io/github/v/release/kckirch/muse-ios-compat?label=release)](https://github.com/kckirch/muse-ios-compat/releases/latest) [![Build](https://github.com/kckirch/muse-ios-compat/actions/workflows/build.yml/badge.svg)](https://github.com/kckirch/muse-ios-compat/actions/workflows/build.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Status:** The exact patched IPA produced by the release patcher was reported working through login on an iOS 18 physical iPhone. The separately built standalone dylib has a host scope test but has not yet been verified on a physical iPhone. Neither changes the real OS, installs security updates, or disables SMS verification. Using an older OS and a modified app has risks; this does not make an older OS secure or officially supported.
+An unofficial compatibility patch for **Muse 21.0.0 (1142803028)** on iOS 18, for people who cannot update their test device and use [LiveContainer](https://github.com/LiveContainer/LiveContainer).
 
-## Easiest: patch your own IPA
+It addresses the app's startup and sign-in iOS version prompts. The patched IPA was tested on a physical iPhone, where login succeeded. A separate injectable dylib is also available, but has not yet been verified on a physical device.
 
-1. Download `Muse-21.0.0-patcher.zip` from Releases and extract it.
-2. Provide your own lawfully obtained, already decrypted Muse **21.0.0 / 1142803028** IPA. No app binary or decryption service is supplied here.
-3. From the extracted folder, run:
+**[Download the latest release](https://github.com/kckirch/muse-ios-compat/releases/latest)** · [Report an issue](https://github.com/kckirch/muse-ios-compat/issues/new/choose) · [Technical details](docs/implementation.md)
+
+## Compatibility
+
+| Item | Status |
+| --- | --- |
+| Muse version | **21.0.0**, build **1142803028** (`com.facebook.hatch`) |
+| Runtime | iOS 18, ARM64; LiveContainer confirmed on one physical iPhone |
+| Patched IPA | Startup and login confirmed on device |
+| Standalone dylib | Builds and passes a scoped host test; physical-device testing pending |
+| Other app builds / iOS versions / loaders | Not verified |
+| Remote push notifications in LiveContainer | Not supported by LiveContainer |
+
+## Downloads
+
+| File | Use |
+| --- | --- |
+| [Muse-21.0.0-patcher.zip](https://github.com/kckirch/muse-ios-compat/releases/latest/download/Muse-21.0.0-patcher.zip) | **Recommended.** Creates the device-tested patched IPA from your own decrypted Muse copy. |
+| [MuseOSVersion.dylib](https://github.com/kckirch/muse-ios-compat/releases/latest/download/MuseOSVersion.dylib) | Experimental standalone tweak for per-app injection. |
+| [MuseOSVersion-UIKit-only.dylib](https://github.com/kckirch/muse-ios-compat/releases/latest/download/MuseOSVersion-UIKit-only.dylib) | Original helper used by the patcher. Included for reproducibility; not a complete fix by itself. |
+| [SHA256SUMS](https://github.com/kckirch/muse-ios-compat/releases/latest/download/SHA256SUMS) | Verify the published release files. |
+
+This repository distributes the original patching tools and tweaks, not Meta's proprietary IPA. Bring your own already-decrypted copy of the supported app build.
+
+## Install
+
+### Option A: patch an IPA (recommended)
+
+**Requirements:** Python 3.8 or newer, your own already-decrypted copy of Muse 21.0.0 (1142803028), and a working LiveContainer setup. No Xcode is needed to run the patcher.
+
+1. Extract `Muse-21.0.0-patcher.zip` into a folder.
+2. Put your Muse IPA in that folder, then run the command below. On Windows, use `py -3` instead of `python3` if needed.
+
    ```sh
-   python3 patch_muse.py /path/to/Muse.ipa Muse-21.0.0-ios18.ipa
+   python3 patch_muse.py Muse.ipa Muse-21.0.0-ios18.ipa
    ```
-4. Import the result into LiveContainer using its normal IPA import. The output is not independently signed; LiveContainer handles its normal signing/import process. Do not delete an existing installation or its data just to test the new copy.
 
-The patcher will refuse an encrypted file, different build, unexpected executable code, or incorrect hook. It creates a new IPA and checks all unrelated archive entries are byte-identical. It makes no network calls and does not access your account.
+3. Save the resulting IPA to Files and import it from LiveContainer's `+` menu. The tweak is bundled already; no separate tweak installation is required.
 
-## Standalone tweak (experimental)
+The patcher leaves the input unchanged and refuses other builds, encrypted executables, unexpected instruction bytes or a mismatched helper. It does not download, install or sign the app itself. Keep an existing installation and its data intact while testing.
 
-`MuseOSVersion.dylib` is the independently built tweak for an existing authorized injection setup (e.g. per-app LiveContainer tweak loading). Use it for **Muse only**. Do not install it globally. It scopes the numeric version override to calls from the `HCHNetworkStack` SDK, and the UIKit getter to the Muse app. Injection timing, bundle identity and the actual native login path must still be tested on device; this is not the exact tested IPA route.
+### Option B: inject the standalone dylib (experimental)
 
-`MuseOSVersion-UIKit-only.dylib` is the small original helper used in the verified IPA patcher. It **does not** solve both checks by itself. It is included for byte-for-byte reproducibility, not as a recommended standalone tweak.
+Download `MuseOSVersion.dylib` and use the loader's [per-app tweak installation procedure](https://livecontainer.github.io/docs/guides/tweaks) for Muse only. Do not install it globally or combine it with the patched IPA. This method still needs physical testing; if it does not work, use Option A.
 
-## GitHub Actions
+## Build it yourself
 
-- **Build standalone dylib:** Actions → *Build standalone dylib* → Run workflow. Downloads a small artifact with the dylib and checksum; no Muse IPA is needed.
-- **Patch a private IPA:** create a **new private repository** containing this source (do not upload any proprietary IPA to the public repository). Put your own exact decrypted IPA on a private release in that repository. In Actions, run *Patch a private Muse IPA*, specifying the private release tag and exact asset filename. Download the resulting private Actions artifact, then import it into LiveContainer. The job refuses public repositories and keeps the output for one day. Keep that repository private; or use the local patcher instead.
+**On GitHub:** use [Actions → Build standalone dylib](https://github.com/kckirch/muse-ios-compat/actions/workflows/build.yml) → **Run workflow**. Once the job finishes, download the artifact from the run. A Muse IPA is not needed to build the standalone tweak. To produce your own patched IPA using Actions instead, follow the [private-repository guide](docs/github-actions.md).
 
-You can also build the standalone dylib locally on a Mac with the iPhoneOS SDK using `./build.sh`. Run `python3 -m unittest discover -s tests` and `tests/test_standalone.sh` for the local checks.
+**On a Mac:** install Xcode with the iPhoneOS SDK, clone this repository and run:
 
-## What changed
+```sh
+./build.sh
+```
 
-The first attempt only changed `UIDevice.systemVersion`. It still showed the startup “Update iOS to use Muse” screen. Static inspection showed the relevant startup caller uses Meta’s `METAOSGetVersion`, backed by Foundation’s `NSProcessInfo.operatingSystemVersion`.
+The output is `dist/MuseOSVersion.dylib`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the test commands and patcher reproduction details.
 
-The second IPA made that particular caller see the selected compatibility version; on the test iPhone it reached the SMS verification screen, but a separate “Update iOS to log in” prompt appeared. That second title was absent from the app archive, so it may be service-provided; the source of the message was not independently confirmed.
+## Frequently asked questions
 
-The third IPA preserves the startup patch, makes the shared Meta numeric version getter report **27.3.1** (its cached string representation is derived from it), and bundles the original UIKit version-reporting helper. The login then worked on the test device. The patch touches two exact executable locations, checked against known code hashes, and adds only our small dylib. No login decisions, SMS codes, tokens, device attestation, system files, actual API availability or kernel version are modified. This does not reproduce any actual newer iOS capability.
+**Can I use a newer version of Muse?** Not automatically. The patcher checks the exact compatible build and executable fingerprints. A new version requires a fresh inspection, patch and test.
 
-The experimental standalone dylib instead overrides Foundation's numeric version getter for Meta SDK callers using an Objective-C method hook. It leaves other Foundation callers unchanged. A mock SDK test exercises that distinction; it is not yet proof of LiveContainer injection or a successful phone login.
+**Can I sideload it directly using another IPA installer or TrollStore?** Those installation paths have not been tested. The current device proof is LiveContainer. The patcher does not grant entitlements or sign the output.
 
-## Validation and limitations
+**Will notifications work?** LiveContainer [does not support remote push notifications](https://github.com/LiveContainer/LiveContainer#limitations). If Muse needs local notification permission, try LiveContainer's per-app **Fix Local Notifications** setting. This patch does not grant notification entitlements.
 
-- Original version/build and expected executable code verified before patching.
-- ARM64 instruction fixtures returned the expected version; complete archive CRC and resource-hash comparisons passed.
-- The original release input reproduced the working third IPA byte-for-byte (SHA-256 `9c42ad8cc56881d776476df17885ea6152f7dfcfc4d3d57735980771d589544f`). Other valid input ZIP packaging can change output archive bytes.
-- Device test: the user confirmed the third build worked. No claim about universal device support, unrelated Muse features, future builds, or availability of a service.
-- Original Muse is proprietary software belonging to Meta. No original or modified app IPA is hosted here. This project is not affiliated with or endorsed by Meta, Apple or LiveContainer. Only original compatibility tooling is released.
+**Does this update iOS or make older iOS secure?** No. It changes version reporting only for the relevant app code, not the system or available APIs. It does not install Apple's security fixes or make unsupported software officially supported. SMS/account verification is still required.
+
+**Why is there no prepatched IPA in the release?** Muse is third-party software. Keeping the project limited to our original tweak and patching code makes the process independently reviewable and lets users work with their own copy.
+
+## How it works
+
+The first version-only UIKit override was insufficient: Muse reads a separate numeric OS version in its startup logic, and Meta's shared SDK also derives a cached version string. The device-tested patcher handles those two exact executable locations and bundles the small UIKit helper. It does not modify SMS or account verification, tokens, device attestation, system files or kernel version. The standalone variant instead uses a narrowly scoped Foundation method hook. [Read the implementation notes and test evidence](docs/implementation.md).
+
+## Contributing
+
+Reports from other compatible devices are welcome, especially standalone-dylib tests. Please include the app build, iOS version, device model, installation method and reproducible steps. Never attach an IPA, credentials, login codes or private account information. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+[MIT license](LICENSE) applies to the original code in this repository. Muse is proprietary software belonging to Meta. This project is unofficial and is not affiliated with or endorsed by Meta, Apple or LiveContainer.
