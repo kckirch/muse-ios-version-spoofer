@@ -4,7 +4,7 @@ Thanks for testing or improving this project. Keep changes focused on version re
 
 ## Reporting a bug
 
-Use the [issue form](https://github.com/kckirch/muse-ios18-compatibility/issues/new/choose). Include the exact Muse version/build, iOS version, device model, loader and version, whether you used the IPA patcher or standalone dylib, and the steps to reproduce. Remove account IDs, phone numbers, login codes and tokens from logs. Do not attach original or patched proprietary IPAs.
+Use the [issue form](https://github.com/kckirch/muse-ios-version-spoofer/issues/new/choose). Include the exact Muse version/build, iOS version, device model, loader and version, whether you used the IPA patcher or standalone dylib, and the steps to reproduce. Remove account IDs, phone numbers, login codes and tokens from logs. Do not attach original or patched proprietary IPAs.
 
 ## Building and testing
 

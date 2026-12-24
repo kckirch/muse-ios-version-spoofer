@@ -35,11 +35,11 @@ jobs:
           gh release download "$INPUT_TAG" --pattern "$INPUT_ASSET" --dir input
           test -f "input/$INPUT_ASSET"
       - name: Patch exact supported build
-        run: python3 patch_muse.py "input/$INPUT_ASSET" out/Muse-21.0.0-ios18.ipa --hook fixtures/MuseOSVersion-UIKit-only.dylib
+        run: python3 patch_muse.py "input/$INPUT_ASSET" out/Muse-21.0.0-patched.ipa --hook fixtures/MuseOSVersion-UIKit-only.dylib
       - name: Verify repository is still private
         run: test "$(gh api "repos/$GH_REPO" --jq .private)" = true
       - uses: actions/upload-artifact@v4
         with:
           name: Muse-21.0.0-private-ipa
-          path: out/Muse-21.0.0-ios18.ipa
+          path: out/Muse-21.0.0-patched.ipa
           retention-days: 1
